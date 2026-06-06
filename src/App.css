@@ -135,3 +135,38 @@ body {
 .history-dot.completed {
   color: #2e7d32;
 }
+
+.habit-title {
+  font-size: 18px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.habit-card {
+  background: white;
+  border-radius: 18px;
+  padding: 16px;
+  margin-bottom: 14px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.history-row {
+  margin-top: 12px;
+}
+
+.history-dot {
+  margin-right: 6px;
+  color: #d0d0d0;
+  font-size: 18px;
+}
+
+.history-dot.completed {
+  color: #2e7d32;
+}
+
+.streak-text {
+  margin-top: 10px;
+  color: #ff6d00;
+  font-size: 14px;
+  font-weight: 600;
+}

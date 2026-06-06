@@ -8,6 +8,10 @@ function HomeScreen({
   progress,
   setScreen,
   toggleHabit,
+  deleteHabit,
+  archiveHabit,
+  editHabit,
+  archivedHabits,
 }) {
   return (
     <div className="home-container">
@@ -32,7 +36,10 @@ function HomeScreen({
       />
 
       <div className="card">
-        <h3>Today's Habits</h3>
+        <h3>
+          Today's Habits (
+          {habits.length})
+        </h3>
 
         {habits.length === 0 ? (
           <p>No habits yet</p>
@@ -43,6 +50,15 @@ function HomeScreen({
               habit={habit}
               toggleHabit={
                 toggleHabit
+              }
+              deleteHabit={
+                deleteHabit
+              }
+              archiveHabit={
+                archiveHabit
+              }
+              editHabit={
+                editHabit
               }
             />
           ))
@@ -56,6 +72,34 @@ function HomeScreen({
         >
           + Add Habit
         </button>
+      </div>
+
+      <div className="card">
+        <h3>
+          Archived Habits (
+          {
+            archivedHabits.length
+          }
+          )
+        </h3>
+
+        {archivedHabits.length ===
+        0 ? (
+          <p>
+            No archived habits
+          </p>
+        ) : (
+          archivedHabits.map(
+            (habit) => (
+              <div
+                key={habit.id}
+                className="archived-item"
+              >
+                {habit.name}
+              </div>
+            )
+          )
+        )}
       </div>
     </div>
   );

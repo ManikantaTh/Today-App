@@ -10,10 +10,14 @@ const DEV_MODE = true;
 
 function App() {
   const [screen, setScreen] = useState("welcome");
+
   const [name, setName] = useState("");
 
   const [habitName, setHabitName] =
     useState("");
+
+  const [selectedHabit, setSelectedHabit] =
+    useState(null);
 
   const [habits, setHabits] =
     useState(() => {
@@ -27,12 +31,33 @@ function App() {
         : [];
     });
 
+  const [archivedHabits, setArchivedHabits] =
+    useState(() => {
+      const saved =
+        localStorage.getItem(
+          "today_archived_habits"
+        );
+
+      return saved
+        ? JSON.parse(saved)
+        : [];
+    });
+
   useEffect(() => {
     localStorage.setItem(
       "today_habits",
       JSON.stringify(habits)
     );
   }, [habits]);
+
+  useEffect(() => {
+    localStorage.setItem(
+      "today_archived_habits",
+      JSON.stringify(
+        archivedHabits
+      )
+    );
+  }, [archivedHabits]);
 
   useEffect(() => {
     if (DEV_MODE) return;
@@ -67,10 +92,33 @@ function App() {
   const saveHabit = () => {
     const newHabit = {
       id: Date.now(),
+
       name: habitName,
+
       completed: false,
+
       streak: 0,
-      history: [false, false, false, false, false, false, false],
+      bestStreak: 0,
+
+      archived: false,
+
+      reminderTime: "",
+
+      pomodoroMinutes: 25,
+
+      createdAt: Date.now(),
+
+      lastCompletedDate: null,
+
+      history: [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+      ],
     };
 
     setHabits([
@@ -85,12 +133,94 @@ function App() {
 
   const toggleHabit = (id) => {
     setHabits(
+      habits.map((habit) => {
+        if (habit.id !== id) {
+          return habit;
+        }
+
+        const completed =
+          !habit.completed;
+
+        const history = [
+          ...(habit.history || [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+          ]),
+        ];
+
+        history[6] = completed;
+
+        const streak = completed
+          ? habit.streak + 1
+          : Math.max(
+              habit.streak - 1,
+              0
+            );
+
+        return {
+          ...habit,
+          completed,
+          streak,
+          bestStreak: Math.max(
+            streak,
+            habit.bestStreak || 0
+          ),
+          lastCompletedDate:
+            completed
+              ? Date.now()
+              : habit.lastCompletedDate,
+          history,
+        };
+      })
+    );
+  };
+
+  const deleteHabit = (id) => {
+    setHabits(
+      habits.filter(
+        (habit) =>
+          habit.id !== id
+      )
+    );
+  };
+
+  const archiveHabit = (id) => {
+    const habit = habits.find(
+      (h) => h.id === id
+    );
+
+    if (!habit) return;
+
+    setArchivedHabits([
+      ...archivedHabits,
+      {
+        ...habit,
+        archived: true,
+      },
+    ]);
+
+    setHabits(
+      habits.filter(
+        (h) => h.id !== id
+      )
+    );
+  };
+
+  const editHabit = (
+    id,
+    newName
+  ) => {
+    setHabits(
       habits.map((habit) =>
         habit.id === id
           ? {
               ...habit,
-              completed:
-                !habit.completed,
+              name: newName,
             }
           : habit
       )
@@ -149,6 +279,18 @@ function App() {
       progress={progress}
       setScreen={setScreen}
       toggleHabit={toggleHabit}
+      deleteHabit={deleteHabit}
+      archiveHabit={archiveHabit}
+      editHabit={editHabit}
+      archivedHabits={
+        archivedHabits
+      }
+      selectedHabit={
+        selectedHabit
+      }
+      setSelectedHabit={
+        setSelectedHabit
+      }
     />
   );
 }

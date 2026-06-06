@@ -10,6 +10,7 @@ function AddHabitScreen({
       <input
         className="name-input"
         type="text"
+        placeholder="Habit Name"
         value={habitName}
         onChange={(e) =>
           setHabitName(
