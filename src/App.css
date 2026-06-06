@@ -1,31 +1,123 @@
-.App {
-  text-align: center;
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f8faf5;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+#root {
+  min-height: 100vh;
 }
 
-.App-header {
-  background-color: #282c34;
+.container {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  color: #1b1b1b;
+  padding: 20px;
+}
+
+.logo {
+  font-size: 90px;
+  font-weight: bold;
+  color: #2e7d32;
+}
+
+.tagline {
+  color: #666;
+  margin-bottom: 30px;
+  text-align: center;
+}
+
+.start-btn {
+  background: #2e7d32;
+  color: white;
+  border: none;
+  padding: 14px 28px;
+  border-radius: 12px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.start-btn:hover {
+  opacity: 0.9;
+}
+
+.start-btn:disabled {
+  opacity: 0.5;
+}
+
+.name-input {
+  width: 280px;
+  padding: 14px;
+  margin: 20px 0;
+  border-radius: 12px;
+  border: 1px solid #ccc;
+  font-size: 16px;
+}
+
+.home-container {
+  min-height: 100vh;
+  padding: 24px;
+  background: linear-gradient(
+    to bottom,
+    #f8faf5,
+    #eef7ee
+  );
+}
+
+.home-header h2 {
+  margin: 0;
+  color: #2e7d32;
+}
+
+.user-name {
+  margin-top: 5px;
+  margin-bottom: 25px;
+  font-size: 42px;
+}
+
+.app-title {
+  margin-bottom: 30px;
+}
+
+.card {
+  background: white;
+  padding: 20px;
+  border-radius: 20px;
+  margin-bottom: 20px;
+  box-shadow: 0 2px 10px
+    rgba(0, 0, 0, 0.06);
+}
+
+.progress-circle {
+  width: 120px;
+  height: 120px;
+  border: 8px solid #d8e8d7;
+  border-radius: 50%;
+  display: flex;
   align-items: center;
   justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
+  margin: 20px auto;
+  font-size: 24px;
+  font-weight: bold;
+  color: #2e7d32;
 }
 
-.App-link {
-  color: #61dafb;
+.habit-card {
+  background: #f7f7f7;
+  border-radius: 14px;
+  padding: 12px;
+  margin-bottom: 12px;
 }
 
-.heart {
-  color: #ff0000;
+.habit-item {
+  cursor: pointer;
 }
 
-.small {
-  font-size: 0.75rem;
+.streak-text {
+  margin-top: 8px;
+  color: #ff6d00;
+  font-size: 14px;
 }
