@@ -10,14 +10,29 @@ function HabitCard({
           toggleHabit(habit.id)
         }
       >
-        {habit.completed
-          ? "☑"
-          : "☐"}{" "}
+        {habit.completed ? "☑" : "☐"}{" "}
         {habit.name}
       </div>
 
       <div className="streak-text">
-        🔥 {habit.streak} days
+        🔥 {habit.streak} Day Streak
+      </div>
+
+      <div className="history-row">
+        {habit.history.map(
+          (day, index) => (
+            <span
+              key={index}
+              className={
+                day
+                  ? "history-dot completed"
+                  : "history-dot"
+              }
+            >
+              ●
+            </span>
+          )
+        )}
       </div>
     </div>
   );

@@ -121,3 +121,17 @@ body {
   color: #ff6d00;
   font-size: 14px;
 }
+
+.history-row {
+  margin-top: 12px;
+}
+
+.history-dot {
+  margin-right: 6px;
+  color: #d0d0d0;
+  font-size: 18px;
+}
+
+.history-dot.completed {
+  color: #2e7d32;
+}

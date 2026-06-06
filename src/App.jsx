@@ -70,6 +70,7 @@ function App() {
       name: habitName,
       completed: false,
       streak: 0,
+      history: [false, false, false, false, false, false, false],
     };
 
     setHabits([
